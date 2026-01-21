@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Apuestas - Garantiza Ganancias</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 Calculadora de Apuestas</h1>
+            <p class="subtitle">Distribuye tus apuestas para ganar siempre</p>
+        </header>
+
+        <section class="match-info">
+            <div class="team team-home">
+                <input type="text" id="teamHome" value="EQUIPO A" placeholder="Equipo Local">
+            </div>
+            <div class="vs">VS</div>
+            <div class="team team-away">
+                <input type="text" id="teamAway" value="EQUIPO B" placeholder="Equipo Visitante">
+            </div>
+        </section>
+
+        <section class="odds-section">
+            <h2>📊 Cuotas del Partido</h2>
+            <div class="odds-container">
+                <div class="odd-card">
+                    <label>Victoria Local (1)</label>
+                    <input type="number" id="oddHome" value="2.10" step="0.01" min="1.01">
+                </div>
+                <div class="odd-card draw">
+                    <label>Empate (X)</label>
+                    <input type="number" id="oddDraw" value="3.45" step="0.01" min="1.01">
+                </div>
+                <div class="odd-card">
+                    <label>Victoria Visitante (2)</label>
+                    <input type="number" id="oddAway" value="3.41" step="0.01" min="1.01">
+                </div>
+            </div>
+        </section>
+
+        <section class="accounts-section">
+            <h2>💰 Configuración de Cuentas</h2>
+            <div class="accounts-container">
+                <div class="account-card account-1">
+                    <h3>Cuenta 1</h3>
+                    <div class="input-group">
+                        <label>Apuesta Gratis ($)</label>
+                        <input type="number" id="freeBet1" value="30" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Cash Disponible ($)</label>
+                        <input type="number" id="cash1" value="30" min="0">
+                    </div>
+                </div>
+                <div class="account-card account-2">
+                    <h3>Cuenta 2</h3>
+                    <div class="input-group">
+                        <label>Apuesta Gratis ($)</label>
+                        <input type="number" id="freeBet2" value="30" min="0">
+                    </div>
+                    <div class="input-group">
+                        <label>Cash Disponible ($)</label>
+                        <input type="number" id="cash2" value="30" min="0">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="button-group">
+            <button class="calculate-btn" onclick="calculateOptimalBets()">
+                🧮 Calcular Distribución Óptima
+            </button>
+            <button class="clear-btn" onclick="clearAll()">
+                🗑️ Limpiar Todo
+            </button>
+        </div>
+
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <h2>📋 Estrategia de Apuestas</h2>
+            
+            <div class="strategy-container">
+                <div class="strategy-card strategy-1">
+                    <h3>📱 Cuenta 1</h3>
+                    <div id="strategy1"></div>
+                </div>
+                <div class="strategy-card strategy-2">
+                    <h3>📱 Cuenta 2</h3>
+                    <div id="strategy2"></div>
+                </div>
+            </div>
+
+            <div class="profits-section">
+                <h2>💵 Ganancias por Resultado</h2>
+                <div class="profits-container">
+                    <div class="profit-card" id="profitHome">
+                        <h4>Si gana Local</h4>
+                        <span class="profit-amount">$0.00</span>
+                    </div>
+                    <div class="profit-card" id="profitDraw">
+                        <h4>Si hay Empate</h4>
+                        <span class="profit-amount">$0.00</span>
+                    </div>
+                    <div class="profit-card" id="profitAway">
+                        <h4>Si gana Visitante</h4>
+                        <span class="profit-amount">$0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="summary-section">
+                <h2>📈 Resumen</h2>
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <span class="label">Inversión Total:</span>
+                        <span class="value" id="totalInvestment">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Ganancia Mínima Garantizada:</span>
+                        <span class="value highlight" id="minProfit">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Ganancia Máxima Posible:</span>
+                        <span class="value" id="maxProfit">$0.00</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">ROI Mínimo:</span>
+                        <span class="value" id="roi">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detailed-breakdown" id="detailedBreakdown">
+                <h2>🔍 Desglose Detallado</h2>
+                <div id="breakdownContent"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>⚠️ Esta calculadora es solo para fines educativos. Apuesta responsablemente.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
